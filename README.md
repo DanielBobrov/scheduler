@@ -22,18 +22,17 @@ git clone https://github.com/scheduler3000/scheduler
 
 cd scheduler
 
-# Установите зависимости
-conda env create -f ./conda.yml
-conda activate scheduler-env
+# Создайте виртуальное окружение
+python -m venv .venv
 
-# Дайте права на запуск
-chmod +x main.py
+# Установите зависимости
+pip install -r requirements.txt
 ```
 
 Далее скрипт будет корректно запускаться.
 Если хотите проверить скрипт на тестовых данных, запустите
 ```bash
-./main.py out.xlsx \
+./main.py 09 2025 out.xlsx \
     --operations-table new_data/needs.xlsx \
     --workers-table new_data/workers.xlsx \
     --prev-month-table new_data/prev_month.xlsx \
